@@ -1,7 +1,7 @@
 This page explains how to install and use the binaries we provide for
 use with MATLAB as part of every SGpp [release](https://github.com/SGpp/SGpp/releases).
 # Linux
-1. Extract the archive to an arbitrary location, say
+1. Extract the SGpp archive to an arbitrary location, say
 <tt>/PATH_TO_BINARIES</tt>.
 2. Start MATLAB with the following environment variables:
 ```console
@@ -18,7 +18,7 @@ changing to that directory or using <tt>pathtool</tt>.
     * Run the installer and select version at least 6.3.0 and the architecture `x86_64`.
     * Prepend <tt>C:\\PATH_TO_MINGW\\bin</tt> to the <tt>PATH</tt>
 environment variable.
-2. Extract the archive to an arbitrary location, say
+2. Extract the SGpp archive to an arbitrary location, say
 <tt>C:\\PATH_TO_BINARIES</tt>.
 3. Start MATLAB.
 4. Add <tt>C:\\PATH_TO_BINARIES\matsgpp</tt> to the MATLAB search path, either by
