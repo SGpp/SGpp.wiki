@@ -272,6 +272,11 @@ process is impacted by the regularization lambda.
 <tr><td>lambda</td><td>Float</td><td>[0, inf)</td><td>Lambda parameter commonly used for regularization. Regulates much smoothness is enforced by the regularization.</td><td></td><td>0.01</td></tr>
 <tr><td>l1Ratio</td><td>Float</td><td>[0,1]</td><td>Controls the amount of l1 regularization. A value of one corresponds to the lasso, and a value of zero to the ridge regularization</td><td>regularizationType="elasticNet"</td><td>0.0</td></tr>
 <tr><td>exponentBase</td><td>Float</td><td></td><td>Currently unused</td><td>regularizationType="diagonal" (?)</td><td>1.0</td></tr>
+<tr><td>optimizeLambda</td><td>bool</td><td>true, false</td><td>Enable or disable lambda optimization</td><td></td><td>false</td></tr>
+<tr>optimizerTolerance<td></td><td>Float</td><td>[0, inf]</td><td>The optimizer uses the golden-section search algorithm (https://en.wikipedia.org/wiki/Golden-section_search). This means that an interval is split iteratively. This parameter sets the minimum size of this interval, meaning that the optimization stops once the size of the interval is at or below this value.</td><td>optimizeLambda=True</td><td>1e-15</td></tr>
+<tr><td>convergenceThreshold</td><td>Float</td><td>[0, inf]</td><td>This value sets the threshold for detecting convergence during lambda optimization. If the score decreases less than this value, the optimizer considers it to be converged and stops the optimization process.</td><td>optimizeLambda=True</td><td></td></tr>
+<tr><td>intervalA</td><td>Float</td><td>[0, inf]</td><td>Lower border of the search interval for the lambda parameter. Has to be smaller than intervalB.</td><td>optimizeLambda=True</td><td></td></tr>
+<tr><td>intervalB</td><td>Float</td><td>[0, inf]</td><td>Upper border of the search interval for the lambda parameter. Has to be larger than intervalA.</td><td>optimizeLambda=True</td><td></td></tr>
 </table>
 
 The learner configuration applies only for classification fitting and controls
