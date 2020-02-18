@@ -41,3 +41,5 @@ Jenkins take approx. 60mins to complete. Only one PR at a time can be tested.
 If there are additional commits after successful reviews or Jenkins/Travis
 tests, then the reviews or the Jenkins/Travis tests need to be done again. A
 PR can only be merged if the latest version is reviewed and tested.
+
+([Mail to the SGpp Mailing list on 2019/03/20 by @valentjn])
