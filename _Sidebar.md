@@ -1,5 +1,5 @@
 1. [**SG⁺⁺ User Guide Homepage**](https://github.com/SGpp/SGpp/wiki)
-   1. [Pull Request Procedure for Merging into Master](https://github.com/SGpp/SGpp/wiki/Pull-Request-Procedure-for-Merging-into-Master)
+   1. [Pull Request Procedure](https://github.com/SGpp/SGpp/wiki/Pull-Request-Procedure-for-Merging-into-Master)
 2. [**Installation**](https://github.com/SGpp/SGpp/wiki/Installation)
    1. [Linux](https://github.com/SGpp/SGpp/wiki/Linux-(GCC-Clang-ICC))
    2. [OSX](https://github.com/SGpp/SGpp/wiki/OSX-(GCC-ICC))
