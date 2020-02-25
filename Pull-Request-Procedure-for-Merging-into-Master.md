@@ -9,7 +9,7 @@ pull requests (PRs) is currently in place:
   Please review thoroughly as for any kind of belated change we need to
   open a new PR.
 
-* PRs must be successfully tested by Travis in three different
+* PRs must be successfully tested by Travis in four different
   configurations. The jobs are started automatically at each push to a
   branch that belongs to a PR, regardless of the source repository (does
   not need to be SGpp/SGpp).
