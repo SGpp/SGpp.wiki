@@ -105,7 +105,7 @@ There are also some tests written in Python,
 but the majority is written with Boost.Test.
 
 When the build is finished,
-the shared libraries are installed in <tt>lib/sgpp</tt>.
+the shared libraries are installed in <tt>lib</tt>.
 If you use it, add this directory to your <tt>LD_LIBRARY_PATH</tt>.
 Instructions are also displayed at the end of the build.
 
@@ -226,7 +226,7 @@ you want to link against:
 ```console
 g++ tutorial.o \
 -fopenmp \
--L/PATH_TO_SGPP/lib/sgpp \
+-L/PATH_TO_SGPP/lib \
 -lsgppbase \
 -o tutorial
 ```
@@ -235,7 +235,7 @@ To run the program, note that you have to set the `LD_LIBRARY_PATH`
 environment variable to include the SG⁺⁺ library path:
 
 ```console
-export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib/sgpp:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib:$LD_LIBRARY_PATH"
 ./tutorial
 ```
 
@@ -256,7 +256,7 @@ To run your Python program, don't forget to update the `LD_LIBRARY_PATH`
 environment variable in any case:
 
 ```console
-export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib/sgpp:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib:$LD_LIBRARY_PATH"
 python tutorial.py
 ```
 
@@ -270,7 +270,7 @@ When running Java programs, you have to augment `LD_LIBRARY_PATH`
 not only by the SG⁺⁺ library path, but also by a path specific for jsgpp:
 
 ```console
-export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib/sgpp:/PATH_TO_SGPP/lib/jsgpp:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib:/PATH_TO_SGPP/lib/jsgpp:$LD_LIBRARY_PATH"
 java -cp .:/PATH_TO_SGPP/lib/jsgpp/jsgpp.jar tutorial
 ```
 
@@ -303,7 +303,7 @@ g++ your_mex_program.cpp \
 g++ your_mex_program.o \
 -shared -fopenmp \
 -L/PATH_TO_MATLAB/bin/glnxa64 \
--L/PATH_TO_SGPP/lib/sgpp \
+-L/PATH_TO_SGPP/lib \
 -lmex \
 -lsgppbase \
 -o your_mex_program.mexa64
@@ -399,7 +399,7 @@ Now we can start MATLAB.
 However, we have to set the environment variables `LD_LIBRARY_PATH` and
 `LD_PRELOAD` before:
 ```console
-export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib/sgpp:/PATH_TO_SGPP/lib/jsgpp:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="/PATH_TO_SGPP/lib:/PATH_TO_SGPP/lib/jsgpp:$LD_LIBRARY_PATH"
 export LD_PRELOAD="/usr/lib/x86_64-linux-gnu/libstdc++.so.6:$LD_PRELOAD"
 matlab
 ```
