@@ -14,10 +14,6 @@ changing to that directory or using <tt>pathtool</tt>.
 4. Check if it works via <tt>sgpp.Grid.createLinearGrid(2)</tt>.
 # Windows
 1. Install MinGW using msys2:
-
-    
-    After you updated msys2, install the toolchain by running pacman -S mingw-w64-x86_64-toolchain
-    Add <PATH_TO_MSYS>/mingw64/bin to the top/beginning of your Path environment variable
     * Download and install msys2 (x86_x64) as described here: https://www.msys2.org/
     * After finishing updating msys2, install the toolchain by running ```pacman -S mingw-w64-x86_64-toolchain``` in the msys2 command prompt
     * Prepend <tt>C:\\PATH_TO_MSYS2\\mingw64\\bin</tt> to the <tt>PATH</tt>
