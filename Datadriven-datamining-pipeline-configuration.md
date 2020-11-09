@@ -29,6 +29,7 @@
     4. [visualization](#visualization-1)
 7. [Hyperparameter Optimization](#hyperparameter-optimization)
 
+
 # Overview
 
 The datamining pipeline is a part of SG++ that provides a streamlined way to
@@ -75,6 +76,9 @@ depends on. If the condition in the "Depends on" column is
 not fulfilled, the attribute in question will have no effect (but may still
 be set - it is just ignored by the program).
 
+<b>Note:</b> Some very few entries in the tables are marked in italics to signal 
+that those parameters exist, but are unused in the current method implementations.
+
 
 # Data Source Configuration
 
@@ -83,15 +87,15 @@ For instance where the datafile is located, if the data contains targets
 (for supervised learning) or what columns of the data should be considered for
 read-in.
 
-### dataSource
+## dataSource
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>filePath</td><td>String</td><td>relative or absolute path</td><td>Path to the datafile. Path may be absolute or relative to the directory of execution of the binary</td><td></td><td><b>Mandatory to specify</b></td></tr>
 <tr><td>fileType</td><td>String</td><td>"arff", "csv", "none"</td><td>The file type of the datafile. Currently supported are ARFF and CSV files as well gzip compressed file. If "none" is supplied the file type is automatically inferred from the file extension. Note independent from the configuration file: Files used with the pipeline <b>must</b> have one of these extensions (with optional ".gz" extension for compressed files), otherwise the datafile cannot be read</td><td></td><td>"none"</td></tr>
-<tr><td>compression</td><td>Boolean</td><td>true, false</td><td>Supply true if the file containing the data is gzip compressed. It will then be automatically decompressed as the data is read in by the pipeline</td><td></td><td>false</td></tr>
+<tr><td>isCompressed</td><td>Boolean</td><td>true, false</td><td>Supply true if the file containing the data is gzip compressed. It will then be automatically decompressed as the data is read in by the pipeline</td><td></td><td>false</td></tr>
 <tr><td>numBatches</td><td>Integer</td><td>[1, inf)</td><td>Into how many batches the dataset should be split. If the value is 1 then the entire dataset is taken as a whole</td><td></td><td>1</td></tr>
 <tr><td>batchSize</td><td>Integer</td><td>[0, inf)</td><td>The size of one batch. If 0 then then take all available samples</td><td></td><td>0</td></tr>
-
 <tr><td>validationPortion</td><td>Float</td><td>[0.0, 1.0]</td><td>The fraction of the available data to be used as validation data</td><td></td><td>0.3</td></tr>
 <tr><td>hasTargets</td><td>Boolean</td><td>true, false</td><td>If true the last column of the data file is treated as targets for supervised learning. If this is the case then this target column is not part of the data per se, i.e. it will not be a column in the sgpp::base::DataMatrix containing all data but rather in a sgpp::base::DataVector containing the targets</td><td></td><td>true</td></tr>
 <tr><td>shuffling</td><td>String</td><td>"sequential", "random"</td><td>How the data is shuffled. Sequential means no shuffling</td><td></td><td>"sequential"</td></tr>
@@ -101,17 +105,64 @@ read-in.
 <tr><td>readinClasses</td><td>Float List</td><td>Subset of class labels</td><td>Only rows with a class label in this list are read in. An empty list means all class labels are considered. This is intended for class labels and floats are equal with 10e-3 precision</td><td>hasTargets=true</td><td>[ ]</td></tr>
 <tr><td>readinColumns</td><td>Integer List</td><td>Subset of column indices</td><td>Only columns with index in this list are read in. An empty list means all columns are read in</td><td></td><td>[ ]</td></tr>
 <tr><td>dataTransformation</td><td>Dictionary</td><td>see table below</td><td>Configuration for further data transformation, i.e. rosenblatt transformation</td><td></td><td></td></tr>
+
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
+<tr><td><i>testFilePath</i></td><td><i>String</i></td><td><i>relative or absolute path</i></td><td><i>Path to the datafile. Path may be absolute or relative to the directory of execution of the binary</i></td><td></td><td><i>""</i></td></tr>
+<tr><td><i>testFileType</i></td><td><i>String</i></td><td><i>"arff", "csv", "none"</i></td><td><i>The file type of the datafile. Currently supported are ARFF and CSV files as well gzip compressed file. If "none" is supplied the file type is automatically inferred from the file extension. Note independent from the configuration file: Files used with the pipeline <b>must</b> have one of these extensions (with optional ".gz" extension for compressed files), otherwise the datafile cannot be read</i></td><td></td><td><i>"none"</i></td></tr>
+<tr><td><i>testIsCompressed</i></td><td><i>Boolean</i></td><td><i>true, false</i></td><td><i>Supply true if the file containing the data is gzip compressed. It will then be automatically decompressed as the data is read in by the pipeline</i></td><td></td><td><i>false</i></td></tr>
+<tr><td><i>testNumBatches</i></td><td><i>Integer</i></td><td><i>[1, inf)</i></td><td><i>Into how many batches the dataset should be split. If the value is 1 then the entire dataset is taken as a whole</i></td><td></td><td><i>1</i></td></tr>
+<tr><td><i>testBatchSize</i></td><td><i>Integer</i></td><td><i>[0, inf)</i></td><td><i>The size of one batch. If 0 then then take all available samples</i></td><td></td><td><i>0</i></td></tr>
+<tr><td><i>testReadinCutoff</i></td><td><i>Integer</i></td><td><i>[-1, inf)</i></td><td><i>The row-index in the dataset after which to cut off the data read in. The value -1 indicates that all rows should be read in</i></td><td></td><td><i>-1</i></td></tr>
+<tr><td><i>testReadinClasses</i></td><td><i>Float List</i></td><td><i>Subset of class labels</i></td><td><i>Only rows with a class label in this list are read in. An empty list means all class labels are considered. This is intended for class labels and floats are equal with 10e-3 precision</i></td><td><i>hasTargets=true</i></td><td><i>[ ]</i></td></tr>
+<tr><td><i>testReadinColumns</i></td><td><i>Integer List</i></td><td><i>Subset of column indices</i></td><td><i>Only columns with index in this list are read in. An empty list means all columns are read in</i></td><td></td><td><i>[ ]</i></td></tr>
+
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
 </table>
 
+**Test Dataset:** The test dataset and the associated parameters in the table above are not currently used in most of the datamining pipeline.
+
+### Multiple datasets
+
+It is possible to specify multiple datasets. This is needed for some models of the pipeline, for example density difference estimation. The datasets simply be specified in a list, each with its own settings:
+
+```
+"dataSource": [ {
+        "filePath": "../datasets/example1.arff",
+        "hasTargets": false,
+        "validationPortion" : 0.2,
+        "readinCutoff": 10000,
+        "readinColumns": [2, 4],
+        "epochs": 2,
+        "batchSize": 1000
+    }, {
+        "filePath": "../datasets/example2.arff",
+        "hasTargets": false,
+        "validationPortion": 0.2,
+        "readinCutoff": 10000,
+        "readinColumns": [2, 3],
+        "epochs": 2,
+        "batchSize": 1000
+    }
+]
+```
+
+## dataTransformation
 
 The dataTransformation is an attribute to transform the data <b>after</b> it is read in. Currently only rosenblatt transformation is
 implemented but this could be used for normalization, outlier-removal, etc. in the future.
 
-### dataTransformation
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>type</td><td>String</td><td>"rosenblatt", "none"</td><td>The type of data transformation. Currently only rosenblatt transformation is available</td><td></td><td>"none"</td></tr>
+<tr><td>numSamples</td><td>Integer</td><td>[0, inf]</td><td></td><td>type = rosenblatt</td><td>1000</td></tr>
+<tr><td>gridLevel</td><td>Integer</td><td>[0, inf]</td><td></td><td>type = rosenblatt</td><td>2</td></tr>
+<tr><td>solverMaxIterations</td><td>Integer</td><td>[0, inf]</td><td></td><td>type = rosenblatt</td><td>1000</td></tr>
+<tr><td>solverEps</td><td>Integer</td><td>[0, inf]</td><td></td><td>type = rosenblatt</td><td>1e-10</td></tr>
+<tr><td>solverThreshold</td><td>Integer</td><td>[0, inf]</td><td></td><td>type = rosenblatt</td><td>1e-10</td></tr>
 </table>
+
 
 # Scorer Configuration
 
@@ -120,11 +171,13 @@ specified in this attribute.
 Currently implemented are mean squared error (MSE), accuracy (L2 norm of the 
 difference between prediction and targets), and negative log likelihood (NLL).
 
-### scorer
+## scorer
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>metric</td><td>String</td><td>"mse", "nll", "accuracy"</td><td>The metric that the scorer uses during learning</td><td></td><td>"accuracy"</td></tr>
 </table>
+
 
 # Fitter Configuration
 
@@ -135,10 +188,11 @@ Besides the type, many aspects of the SG++-related parameters, such
 as the grid type, grid level (gridConfig),
 refinement and coarsening behavior (adaptivityConfig) and much more may be configured.
 
-### fitter
+## fitter
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
-<tr><td>type</td><td>String</td><td>"regressionLeastSquares", "densityEstimation", "classification"</td><td></td><td></td><td><b>Mandatory to specify</b></td></tr>
+<tr><td>type</td><td>String</td><td>"regressionLeastSquares", "densityEstimation", "densityRatioEstimation", "relativeDensityRatioEstimation", "densityDifferenceEstimation", "densityDerivativeEstimation", "densityDerivativeRatioEstimation", "classification", </td><td></td><td></td><td><b>Mandatory to specify</b></td></tr>
 <tr><td>gridConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>adaptivityConfig</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
 <tr><td>crossValidation</td><td>Dictionary</td><td>see table below</td><td></td><td></td><td></td></tr>
@@ -157,28 +211,38 @@ grid type, the initial level, etc. Note, that the dimension can usually
 be inferred automatically from the dataset which overwrites
 the dim attribute listed here.
 
-### gridConfig
+## gridConfig
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
-<tr><td>gridType</td><td>String</td><td>all sgpp::base::GridTypes</td><td>The type of the grid</td><td></td><td>"linear"</td></tr>
+<tr><td>gridType</td><td>String</td><td>all sgpp::base::GridTypes (see Grid.hpp)</td><td>The type of the grid</td><td></td><td>"linear"</td></tr>
 <tr><td>dim</td><td>Integer</td><td>[1, inf)</td><td>The dimension of the grid</td><td></td><td>0</td></tr>
 <tr><td>level</td><td>Integer</td><td>[1, inf)</td><td>The level of the grid (initial, before refinement)</td><td></td><td>3</td></tr>
-<tr><td>generalGridType </td><td>String</td><td>"regular", "component"</td><td>"regular": compute solution on one sparse grid, "component": use the combination technique</td><td></td><td>"regular"</td></tr>
+<tr><td>generalGridType </td><td>String</td><td>"regular", "component", "refinedcoarsened", "geometryaware"</td><td>"regular": compute solution on one sparse grid, "component": use the combination technique</td><td></td><td>"regular"</td></tr>
 <tr><td>maxDegree</td><td>Integer</td><td>[1, inf)</td><td>The maximal degree of polynomials used if the grid uses polynomial basis functions</td><td>gridType uses polynomial ansatz functions</td><td>1</td></tr>
 <tr><td>boundaryLevel</td><td>Integer</td><td>[0, inf)</td><td>The level of the boundary grid. <b>This parameter is currently recommended to be left empty.</b></td><td>gridType is a boundary grid</td><td>0</td></tr>
 <tr><td>fileName</td><td>String</td><td></td><td>The file name used if the grid is to be serialized to a file</td><td></td><td>""</td></tr>
+<tr><td>levelVector</td><td>Int List</td><td></td><td></td><td></td><td>[]</td></tr>
+</table>
 </table>
 
 The adaptivity configuration allows to specify parameters related to adaptive grid refinement
 and coarsening.
 
-### adaptivityConfig
+## adaptivityConfig
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>numRefinements</td><td>Integer</td><td>[0, inf)</td><td>The number of refinements</td><td></td><td>0</td></tr>
-<tr><td>threshold</td><td>Float</td><td>[0.0, inf)</td><td>Threshold for surplus refinement. Only grid points with a surplus above this threshold are considered for refinement</td><td></td><td>0.0</td></tr>
+<tr><td> thresholdType </td><td> String </td><td> "relative", "absolute" </td><td> Whether the thresholds for coarsening and refinement are relative or absolute values. Only used in the classification coarsening functor. </td><td> coarseningFunctorType="classification" </td><td> "absolute" </td></tr>
+<tr><td> refinementThreshold </td><td> Float </td><td> [0.0, inf) </td><td> Threshold for refinement. Only grid points with scores above this threshold are considered for refinement. </td><td> </td><td> 0.0 </td></tr>
+<tr><td> coarseningThreshold </td><td> Float </td><td> [0.0, inf) </td><td> Threshold for coarsening. Only grid points with scores below this threshold are considered for refinement. </td><td> thresholdType </td><td> 0.0 </td></tr>
+<tr><td> numRefinementPoints </td><td> Integer </td><td> [0, inf) </td><td> The maximal number of points to refine during one refinement. Only has an effect for classification. </td><td> coarseningFunctorType="classification" </td><td> 5 </td></tr>
+<tr><td> numCoarseningPoints </td><td> Integer </td><td> [0, inf) </td><td> The maximal number of points to coarsen during one coarsening. Only has an effect for classification. </td><td> coarseningFunctorType="classification" </td><td> 5 </td></tr>
+<tr><td> coarsenInitialPoints </td><td> Boolean </td><td> true, false </td><td> Whether to coarsen points that are part of the initial decomposition. Setting this to true can cause problems with some decomposition types. </td><td> </td><td> false </td></tr>
+<tr><td> refinementFunctorType </td><td> String </td><td> "surplus", "surplusVolume", "dataBased", "zeroCrossing", "gridPointBased", "multipleClass", "classification" </td><td> The functor type used for coarsening. For classification settings, "classification" is the best choice. </td><td> </td><td> surplus </td></tr>
+<tr><td> coarseningFunctorType </td><td> String </td><td> "surplus", "surplusVolume", "classification" </td><td> The functor type used for coarsening. For classification settings, "classification" is the best choice. </td><td> </td><td> surplus </td></tr>
 <tr><td>maxLevelType</td><td>Boolean</td><td>true, false</td><td>The refinement type. Currently unused</td><td></td><td>false</td></tr>
-<tr><td>noPoints</td><td>Integer</td><td>[0, inf)</td><td>The maximal number of points to refine during one refinement</td><td></td><td>0</td></tr>
 <tr><td>percent</td><td>Float</td><td>[0.0, 1.0]</td><td>The maximal fraction ("percent") of points to be refined</td><td></td><td>1.0</td></tr>
 <tr><td>refinementIndicator</td><td>String</td><td>"surplus", "surplusVolume", "zeroCrossing", "dataBased", "gridPointBased", "multipleClass", "classification"</td><td>The functor type use for refinement. For classification settings, "classification" is the best choice.</td><td></td><td>"surplus"</td></tr>
 <tr><td>precomputeEvaluations</td><td>Boolean</td><td>true, false</td><td>Determines if evaluations should be pre-computed during zero-crossing-based refinement</td><td>refinementIndicator="zeroCrossing"</td><td>true</td></tr>
@@ -195,7 +259,8 @@ Configuration for crossvalidation. To make use of crossvalidation we need a port
 dedicated to that purpose. The attribute to control this cross validation data is
 in the configuration dataSource "validationPortion".
 
-### crossValidation
+## crossValidation
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>enable</td><td>Bool</td><td>true, false</td><td>Should crossvalidation be used?</td><td>dataSource.validationPortion > 0.0</td><td>false</td></tr>
@@ -213,7 +278,8 @@ in the configuration dataSource "validationPortion".
 The density estimation configuration is only relevant if the fitter (type) is densityEstimation or classification which
 is a sub-type of densityEstimation.
 
-### densityEstimationConfig
+## densityEstimationConfig
+
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>densityEstimationType</td><td>String</td><td>"cg", "decomposition"</td><td>Should conjugate gradient or matrix decomposition be used?</td><td></td><td>"decomposition"</td></tr>
@@ -224,13 +290,20 @@ is a sub-type of densityEstimation.
 <tr><td>iCholSweepsRefine</td><td>Integer</td><td>[0, inf)</td><td></td><td>matrixDecompositionType="denseichol"</td><td>4</td></tr>
 <tr><td>iCholSweepsUpdateLambda</td><td>Integer</td><td>[0, inf)</td><td></td><td>matrixDecompositionType="denseichol"</td><td>2</td></tr>
 <tr><td>iCholSweepsSolver</td><td>Integer</td><td>[0, inf)</td><td></td><td>matrixDecompositionType="denseichol"</td><td>2</td></tr>
+<tr><td>derivDim</td><td>Integer</td><td>[0, inf)</td><td> Partial derivative direction for derivative-based density estimation
+</td><td>derivative-based density estimation types</td><td>0</td></tr>
+<tr><td>omega</td><td>Float</td><td>[0, 0]</td><td> Relative factor for relative density ratio estimation; value between 0 and 1:
+omega = 0 means actual density ratio
+omega = 1 means fully damped density (uniform distribution)
+</td><td>density ratio estimation</td><td>0</td></tr>
+</table>
 </table>
 
 The database configuration includes a single attribute "filePath" that may be
 set to point to a JSON file containing information about how a densityEstimation decomposition
 is to be stored as a file. This may be useful if the computation of a decomposition is expensive and should be stored to avoid re-computation.
 
-### database
+## database
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -241,7 +314,7 @@ The solver configuration controls how the SG++ solver module behaves in order to
 systems of linear equations. solverRefineConfig applies for systems that are solved during
 refinement. solverFinalConfig is used for anything else.
 
-### solverRefineConfig
+## solverRefineConfig
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -249,9 +322,10 @@ refinement. solverFinalConfig is used for anything else.
 <tr><td>eps</td><td>Float</td><td>(0, inf)</td><td></td><td></td><td>1e-12</td></tr>
 <tr><td>maxIterations</td><td>Integer</td><td>[0, inf)</td><td>The upper boundary for solver iterations</td><td></td><td>100</td></tr>
 <tr><td>threshold</td><td>Float</td><td>[0, inf)</td><td>An additional abort criterion for the solver</td><td></td><td>1e-12</td></tr>
+<tr><td>verbose</td><td>Bool</td><td>True, False</td><td></td><td></td><td>false</td></tr>
 </table>
 
-### solverFinalConfig
+## solverFinalConfig
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -264,14 +338,20 @@ refinement. solverFinalConfig is used for anything else.
 The regularization configuration controls what type and to what extend the learning
 process is impacted by the regularization lambda.
 
-### regularizationConfig
+## regularizationConfig
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
 <tr><td>regularizationType</td><td>String</td><td>"identity", "laplace", "diagonal", "lasso", "elasticNet", "groupLasso"</td><td>The method used to do regularization</td><td></td><td>"identity"</td></tr>
 <tr><td>lambda</td><td>Float</td><td>[0, inf)</td><td>Lambda parameter commonly used for regularization. Regulates much smoothness is enforced by the regularization.</td><td></td><td>0.01</td></tr>
 <tr><td>l1Ratio</td><td>Float</td><td>[0,1]</td><td>Controls the amount of l1 regularization. A value of one corresponds to the lasso, and a value of zero to the ridge regularization</td><td>regularizationType="elasticNet"</td><td>0.0</td></tr>
-<tr><td>exponentBase</td><td>Float</td><td></td><td>Currently unused</td><td>regularizationType="diagonal" (?)</td><td>1.0</td></tr>
+
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
+<tr><td><i>exponentBase</i></td><td><i>Float</i></td><td></td><td><i>Currently unused</i></td><td><i>regularizationType="diagonal" (?)</i></td><td><i>1.0</i></td></tr>
+
+<tr><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+
 <tr><td>optimizeLambda</td><td>bool</td><td>true, false</td><td>Enable or disable lambda optimization</td><td></td><td>false</td></tr>
 <tr><td>optimizerTolerance</td><td>Float</td><td>[0, inf]</td><td>The optimizer uses the golden-section search algorithm (https://en.wikipedia.org/wiki/Golden-section_search). This means that an interval is split iteratively. This parameter sets the minimum size of this interval, meaning that the optimization stops once the size of the interval is at or below this value.</td><td>optimizeLambda=True</td><td>1e-15</td></tr>
 <tr><td>convergenceThreshold</td><td>Float</td><td>[0, inf]</td><td>This value sets the threshold for detecting convergence during lambda optimization. If the score decreases less than this value, the optimizer considers it to be converged and stops the optimization process.</td><td>optimizeLambda=True</td><td>1e-5</td></tr>
@@ -282,7 +362,7 @@ process is impacted by the regularization lambda.
 The learner configuration applies only for classification fitting and controls
 how (new) data is integrated into the model.
 
-### learner
+## learner
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -290,7 +370,7 @@ how (new) data is integrated into the model.
 <tr><td>beta</td><td>float</td><td>(0, 1)</td><td>Weight for scaling the impact of new data batches compared to old data batches</td><td>fitter.type="classification"</td><td>1.0</td></tr>
 </table>
 
-### parallelConfig
+## parallelConfig
 
 The parallelConfig deals with domain parallelization of SGDE based classification (see [here](https://mediatum.ub.tum.de/1485092)). It can be used to parallelize the SGDE learning process with ScaLAPACK.
 
@@ -308,7 +388,7 @@ ScaLAPACK decomposes matrices and vectors into blocks that are cyclically mapped
 
 Note that when using multiple processes, shuffling of the data has to be identical on every process. This means that either dataSource.shuffling=sequential or dataSource.randomSeed should be set.
 
-### geometryConfig
+## geometryConfig
 
 The geometryConfig structure lets you create a geometry aware sparse grid that contains much less points then a regular sparse grid. When performing e.g. image classification, the number of dimensions is too high to start with a regular sparse grid of level > 2, thus we use geometry aware sparse grids to reduce the number of grid points.
 
@@ -318,11 +398,11 @@ The geometryConfig structure lets you create a geometry aware sparse grid that c
 <tr><td>stencil</td><td>String</td><td>"none", "DN"</td><td>The stencil specifies what pixel/dimension interactions are included in the a priori geometry aware grid</td><td></td><td>"DN"</td></tr>
 </table>
 
+
 # Visualization Configuration
 
 This attribute contains all the parameters necessary to run the visualization module. Note that this module is entirely optional so it must be defined in order to execute it. If the user wants to execute the module with all of the default parameters, an empty dictionary with key they "visualization" in the config file will suffice.
 
-### visualization
 This part of the configuration is comprised of 2 dictionaries:
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -346,9 +426,9 @@ Plus additional algorithms to be implemented in the future</td><td>Algorithm to 
 <tr><td>numBatches</td><td>Integer</td><td>[1,Inf)</td><td>Number which determine after how many batches the visualization module will be executed. Note that the first batch is always executed.</td><td></td><td>1</td></tr>
 </table>
 
-## Parameters
+## parameters
 
-parameters contains the technical parameters to run the visualization algorithm determined in the algorithm attribute of generalConfig
+The parameters attribute contains the technical parameters to run the visualization algorithm determined in the algorithm attribute of generalConfig
 
 <table>
 <tr><th>Attribute Name</th><th>Attribute Type</th><th>Valid value range</th><th>Comment</th><th>Depends on</th><th>Default Value</th></tr>
@@ -360,6 +440,7 @@ parameters contains the technical parameters to run the visualization algorithm 
 <tr><td>targetDimension</td><td>Integer</td><td>1,2,3</td><td>The number of dimensions to which the data will be reduced. If algorithm="tsne" and the output="json", then only with targetDimension=2 will the json output be shown.</td><td></td><td>2</td></tr>
 <tr><td>numberCores</td><td>Integer</td><td>[1,Inf)</td><td>Number of cores to used to run the algorithm</td><td></td><td>1</td></tr>
 </table>
+
 
 # Default and Mandatory Configuration
 
@@ -430,11 +511,16 @@ Default values for the fitter configuration are much broader and often
 of limited usability. Many of the values should be manually set and adapted
 to the task that the fitter has to solve.
 
-Currently there are three types of fitter
+There are multiple types of fitters
 <ul>
 <li>LeastSquares</li>
 <li>DensityEstimation</li>
 <li>Classification (subtype of DensityEstimation)</li>
+<li>DensityRatioEstimation</li>
+<li>RelativeDensityRatioEstimation</li>
+<li>DensityDifferenceEstimation</li>
+<li>DensityDerivativeEstimation</li>
+<li>DensityDerivativeRatioEstimation</li>
 </ul>
 The attribute type in the fitter configuration may be used to select one of
 these three fitter types and then use a UniversalMinerFactory
@@ -558,7 +644,8 @@ always overwritten by the previously mentioned setupDefaults function of FitterC
 
 },
 ```
-## visualization
+
+## Visualization
 
 <b>Developer Note:</b> Default values for the visualization configuration are set up in the method setupDefaults of class VisualizationConfiguration.
 
