@@ -1,0 +1,1 @@
+- We prefer #pragma once but we do not enforce it
