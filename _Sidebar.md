@@ -25,3 +25,4 @@ configuration](https://github.com/SGpp/SGpp/wiki/Datadriven-datamining-pipeline-
    6. [`sgpp::quadrature`](https://github.com/SGpp/SGpp/wiki/Module-sgpp::quadrature)
    7. [`sgpp::solver`](https://github.com/SGpp/SGpp/wiki/Module-sgpp::solver)
 5. [**Developer Guidelines**](https://github.com/SGpp/SGpp/wiki/DeveloperGuidelines)
+   1. [`Pull request procedure`](https://github.com/SGpp/SGpp/wiki/PullRequestProcedure)
