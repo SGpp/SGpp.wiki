@@ -16,6 +16,7 @@
    3. [Python Notebooks](https://github.com/SGpp/SGpp/wiki/Python-Notebooks)
 4. [**Modules**](https://github.com/SGpp/SGpp/wiki/Modules)
    1. [`sgpp::base`](https://github.com/SGpp/SGpp/wiki/Module-sgpp::base)
+5.[**Developer Guidelines**](https://github.com/SGpp/SGpp/wiki/DeveloperGuidelines)
    2. [`sgpp::combigrid`](https://github.com/SGpp/SGpp/wiki/Module-sgpp::combigrid)
    3. [`sgpp::datadriven`](https://github.com/SGpp/SGpp/wiki/Module-sgpp::datadriven)
       1. [Data mining pipeline](https://github.com/SGpp/SGpp/wiki/Datadriven-datamining-pipeline)
